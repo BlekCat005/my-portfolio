@@ -13,8 +13,6 @@ const techStack = [
   "Express",
   "PostgreSQL",
   "MongoDB",
-  "Prisma",
-  "Firebase",
   "Git & GitHub",
 ];
 

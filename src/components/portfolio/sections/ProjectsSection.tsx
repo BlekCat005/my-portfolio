@@ -28,7 +28,7 @@ const projects = [
     tags: ["Next.js", "Framer Motion", "Tailwind CSS"],
     previewImage: "/images/projects/portfolio-website.jpg",
     previewAlt: "Preview Portfolio Website",
-    projectUrl: "https://yourportfolio.com",
+    projectUrl: "https://my-portfolio-ten-opal-nrt7sd7oi4.vercel.app/",
   },
 ];
 
