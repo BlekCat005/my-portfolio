@@ -64,10 +64,11 @@ export function HeroSection() {
               Contact Me <Mail className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="#"
+              href="/cv-muhamad-rizki.pdf"
+              download="cv-muhamad-rizki.pdf"
               className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200/35 hover:bg-violet-300/10"
             >
-              View Resume <FileDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              Download Resume <FileDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
             </Link>
           </div>
 
