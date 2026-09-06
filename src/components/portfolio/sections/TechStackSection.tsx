@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "../LanguageContext";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const techStack = [
@@ -41,9 +42,11 @@ function MarqueeRow({ reverse = false }: { reverse?: boolean }) {
 }
 
 export function TechStackSection() {
+  const { text } = useLanguage();
+
   return (
     <section id="skills" className="mx-auto w-full max-w-6xl px-6 py-24 md:px-8">
-      <SectionHeading eyebrow="Inventory" title="Tech" accent="Stack" />
+      <SectionHeading eyebrow={text.skills.eyebrow} title={text.skills.title} accent={text.skills.accent} />
       <div className="rounded-3xl border border-white/10 bg-white/3 p-5 backdrop-blur md:p-7">
         <MarqueeRow />
         <MarqueeRow reverse />

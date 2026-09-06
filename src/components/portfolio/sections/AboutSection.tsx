@@ -2,18 +2,15 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "../LanguageContext";
 import { SectionHeading } from "../ui/SectionHeading";
 
-const stats = [
-  { label: "Years Learning", value: "3+" },
-  { label: "Projects Built", value: "18+" },
-  { label: "Core Skills", value: "12+" },
-];
-
 export function AboutSection() {
+  const { text } = useLanguage();
+
   return (
     <section id="about" className="mx-auto w-full max-w-6xl px-6 py-24 md:px-8">
-      <SectionHeading eyebrow="About" title="The Builder Behind" accent="The Code" />
+      <SectionHeading eyebrow={text.about.eyebrow} title={text.about.title} accent={text.about.accent} />
 
       <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
         <motion.div
@@ -24,14 +21,14 @@ export function AboutSection() {
           className="rounded-3xl border border-white/10 bg-white/5 p-7 shadow-xl shadow-cyan-900/10 backdrop-blur"
         >
           <p className="text-lg leading-relaxed text-slate-200/90">
-            I&apos;m Muhamad Rizki, a Full Stack Developer focused on building polished interfaces and reliable backend systems. I currently study at Universitas Siliwangi while actively developing web applications with modern JavaScript ecosystems.
+            {text.about.paragraphs[0]}
           </p>
           <p className="mt-4 text-lg leading-relaxed text-slate-300/85">
-            I enjoy translating complex ideas into intuitive digital products. My approach blends performance, maintainable architecture, and interaction design so every experience feels thoughtful and alive.
+            {text.about.paragraphs[1]}
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {stats.map((stat, index) => (
+            {text.about.stats.map((stat, index) => (
               <motion.article
                 key={stat.label}
                 initial={{ opacity: 0, y: 22 }}
@@ -58,12 +55,11 @@ export function AboutSection() {
           <div className="absolute -inset-2 rounded-4xl bg-linear-to-r from-cyan-400/25 to-violet-400/25 blur-xl transition-opacity duration-500 group-hover:opacity-100" />
           <div className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-slate-900/80 p-2">
             <Image
-              src="/images/profile-avatar.svg"
+              src="/images/profile-photo.png"
               alt="Portrait of Muhamad Rizki"
-              width={620}
-              height={680}
+              width={1254}
+              height={1254}
               className="h-auto w-full rounded-[1.45rem] object-cover"
-              priority
             />
           </div>
         </motion.div>

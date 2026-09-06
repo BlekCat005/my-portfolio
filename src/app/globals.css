@@ -17,6 +17,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
+  margin: 0;
 }
 
 html {
@@ -27,6 +28,11 @@ html {
   border-color: rgba(148, 163, 184, 0.16);
 }
 
+:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
 ::selection {
   background: rgba(34, 211, 238, 0.25);
   color: #e0f2fe;
@@ -35,5 +41,20 @@ html {
 @media (max-width: 768px) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

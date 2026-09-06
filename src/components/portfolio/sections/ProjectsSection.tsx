@@ -1,41 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GitBranch } from "lucide-react";
 import Image from "next/image";
+import { useLanguage } from "../LanguageContext";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const projects = [
   {
     title: "Web Desa Bugel",
-    description: "Comprehensive village information system with news, events, and public service access for Bugel community.",
     tags: ["React", "Tailwind CSS", "MongoDB"],
     previewImage: "/images/projects/web-desa-bugel.jpg",
     previewAlt: "Preview Web Desa Bugel",
     projectUrl: "https://bugeldesa.site",
+    repositoryUrl: "https://github.com/BlekCat005/bugel-fe",
   },
   {
     title: "Tiketin",
-    description: "Real-time ticketing platform for easy event browsing and ticket purchases.",
     tags: ["Next.js", "Node.js", "Express", "MongoDB"],
     previewImage: "/images/projects/tiketin.jpg",
     previewAlt: "Preview Web Tiketin",
     projectUrl: "https://front-end-tiket-in-sistem-informasi.vercel.app/",
+    repositoryUrl: "https://github.com/BlekCat005/front-end-TiketIn",
   },
   {
     title: "Portfolio Website",
-    description: "Personal portfolio website to showcase projects and skills.",
     tags: ["Next.js", "Framer Motion", "Tailwind CSS"],
     previewImage: "/images/projects/portfolio-website.jpg",
     previewAlt: "Preview Portfolio Website",
-    projectUrl: "https://my-portfolio-ten-opal-nrt7sd7oi4.vercel.app/",
+    projectUrl: "https://my-portfolio-blekcats-projects.vercel.app/",
+    repositoryUrl: "https://github.com/BlekCat005/my-portfolio",
   },
 ];
 
 export function ProjectsSection() {
+  const { text } = useLanguage();
+
   return (
     <section id="projects" className="mx-auto w-full max-w-6xl px-6 py-24 md:px-8">
-      <SectionHeading eyebrow="Selected Work" title="Featured" accent="Projects" />
+      <SectionHeading eyebrow={text.projects.eyebrow} title={text.projects.title} accent={text.projects.accent} />
 
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((project, index) => (
@@ -64,7 +67,7 @@ export function ProjectsSection() {
               </div>
 
               <h3 className="text-2xl font-bold text-white">{project.title}</h3>
-              <p className="mt-3 text-slate-300/90">{project.description}</p>
+              <p className="mt-3 text-slate-300/90">{text.projects.descriptions[index]}</p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
@@ -74,14 +77,24 @@ export function ProjectsSection() {
                 ))}
               </div>
 
-              <a
-                href={project.projectUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
-              >
-                View Project <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="mt-5 flex flex-wrap gap-4">
+                <a
+                  href={project.projectUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+                >
+                  {text.projects.view} <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={project.repositoryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-slate-300 transition-colors hover:text-white"
+                >
+                  {text.projects.source} <GitBranch className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </motion.article>
         ))}
